@@ -1,3 +1,5 @@
+**Created:** 20 June 2024 · **Last edited:** 24 June 2024
+
 # Net-Runner 2027, version one
 
 You looked something up last week and got the answer a platform wanted you to see. You saved a page that has since vanished, or you downloaded "your data" and could not open it. Each of those is a small loss of control, and most of us have stopped noticing.
