@@ -74,7 +74,7 @@ Use these before you build anything new.
 
 We have replaced our earlier attempts with more recent libraries. For serious capture, use [ArchiveBox](https://github.com/ArchiveBox/ArchiveBox) or [Browsertrix Crawler](https://github.com/webrecorder/browsertrix-crawler).
 
-The Python that stays here is a small example that saves web pages as PDFs, now with updated dependencies and tests. It still relies on wkhtmltopdf, which is no longer maintained, and swapping that out is a welcome pull request. See [how to run it](USAGE.md).
+The Python that stays here is a small example that saves web pages as PDFs, now with updated dependencies and tests. It prints pages with a Chromium browser you already have. See [how to run it](USAGE.md).
 
 ## Ground rules
 

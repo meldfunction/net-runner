@@ -22,7 +22,7 @@ class SaveTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.d = pdf_downloader.PDFDownloader(log_file=os.path.join(self.tmp.name, 'log'))
 
-    def fake_convert(self, url, path, options):
+    def fake_convert(self, url, path):
         with open(path, 'wb') as f:
             f.write(b'%PDF')
 
@@ -30,14 +30,14 @@ class SaveTests(unittest.TestCase):
         replies = {'https://a.test/page': response('text/html', '<title>Hi</title>'),
                    'https://a.test/x.pdf': response('application/pdf', body=b'%PDF')}
         with mock.patch.object(pdf_downloader.requests, 'get', lambda url, **kw: replies[url]), \
-             mock.patch.object(pdf_downloader.pdfkit, 'from_url', self.fake_convert):
+             mock.patch.object(pdf_downloader, 'render_pdf', self.fake_convert):
             self.d.download_pdfs(set(replies), self.tmp.name)
         self.assertEqual((self.d.successful_downloads, self.d.failed_downloads), (2, 0))
 
     def test_same_title_does_not_overwrite(self):
         with mock.patch.object(pdf_downloader.requests, 'get',
                                lambda url, **kw: response('text/html', '<title>Same</title>')), \
-             mock.patch.object(pdf_downloader.pdfkit, 'from_url', self.fake_convert):
+             mock.patch.object(pdf_downloader, 'render_pdf', self.fake_convert):
             paths = {self.d.save(u, self.tmp.name) for u in ('https://a.test/1', 'https://a.test/2')}
         self.assertEqual(len(paths), 2)
 

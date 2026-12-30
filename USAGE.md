@@ -1,6 +1,6 @@
 # Using the Net-Runner script
 
-You need Python 3.10 or later, and [wkhtmltopdf](https://wkhtmltopdf.org) to turn web pages into PDFs. Note that wkhtmltopdf is no longer maintained, so only point it at pages you trust.
+You need Python 3.10 or later, plus Chrome, Chromium, Brave or Edge to turn web pages into PDFs. Set `NETRUNNER_BROWSER` to its path if the script cannot find it. Chrome is tried first on a Mac, because Brave hung without printing in our test.
 
 ## Run with Python
 

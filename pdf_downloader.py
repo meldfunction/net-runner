@@ -7,16 +7,12 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.parse import urlparse
 
-import pdfkit
 import requests
 from bs4 import BeautifulSoup
 from tqdm import tqdm
 
+from netrunner.render import render_pdf
 from url_extractor import is_valid_url
-
-# Local file access stays off so a web page cannot pull files from this machine into its PDF.
-PDFKIT_OPTIONS = {'load-error-handling': 'ignore', 'disable-local-file-access': None}
-
 
 class PDFDownloader:
     """Saves a URL as a PDF: existing PDFs are downloaded, web pages are converted."""
@@ -63,7 +59,7 @@ class PDFDownloader:
                     soup = BeautifulSoup(response.text, 'html.parser')
                     title = soup.title.string if soup.title and soup.title.string else ''
                     filepath = self._filepath(url, output_dir, title)
-                    pdfkit.from_url(url, filepath, options=PDFKIT_OPTIONS)
+                    render_pdf(url, filepath)
 
                 self.logger.info(f"Saved {url} to {filepath}")
                 return filepath
@@ -73,7 +69,7 @@ class PDFDownloader:
                 if attempt + 1 < max_retries:
                     time.sleep(random.uniform(1, 3))
             except OSError as e:
-                # pdfkit raises OSError when wkhtmltopdf is missing or fails
+                # render_pdf raises OSError when no browser is found or printing fails
                 self.logger.error(f"Error saving {url}: {e}")
                 return None
 

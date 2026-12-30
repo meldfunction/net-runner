@@ -1,5 +1,4 @@
 requests>=2.33.0
 beautifulsoup4>=4.12
 tqdm>=4.66.3
-pdfkit==1.0.0
 colorama>=0.4.6
