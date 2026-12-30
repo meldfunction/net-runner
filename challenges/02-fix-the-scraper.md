@@ -9,10 +9,10 @@
 The tool runs, shows you a friendly menu, and then does the wrong thing. Most real programming starts here.
 
 ## Set up
-Fork this repository, clone your fork, and install the libraries. The pinned versions are old, so install current ones.
+Fork this repository, clone your fork, and install the libraries.
 
 ```
-pip install requests beautifulsoup4 tqdm pdfkit colorama
+pip install -r requirements.txt
 python3 cli.py
 ```
 
@@ -49,7 +49,7 @@ Read `progress_tracker.py` and look up the warning at the top of Python's `pickl
 Ask a search engine or an AI model for a hint after you have tried for a while. Ask it to explain the error, and write the change yourself.
 
 ## Compare
-For each level, write down what you guessed first and what the cause turned out to be.
+For each level, write down what you guessed first and what the cause turned out to be. Once you have tried, you can read one answer on the [solutions branch](https://github.com/meldfunction/net-runner/tree/solutions).
 
 ## Care
 Test against your own pages or a practice site, and pause between requests.
