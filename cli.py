@@ -4,7 +4,7 @@ from bs4 import BeautifulSoup
 import logging
 from urllib.parse import urlparse, urljoin
 import os
-import pdfkit
+from netrunner.render import render_pdf
 from progress_tracker import DownloadProgressTracker
 import time
 from colorama import init, Fore, Back, Style
@@ -85,10 +85,7 @@ def download_or_convert_to_pdf(url, output_dir):
         
         # Convert HTML to PDF
         try:
-            options = {
-                'load-error-handling': 'ignore'
-            }
-            pdfkit.from_url(url, filepath, options=options)
+            render_pdf(url, filepath)
             logger.info(f"PDF generated: {url}")
             return filepath
         except Exception as e:

@@ -50,8 +50,8 @@ Each level rests on the ones below it, so start at the bottom. The links are pro
 |---|---|---|
 | **5. Connect** | Reach each other without depending on one platform | [kitchen-table](https://github.com/meldfunction/kitchen-table), [family-p2p](https://github.com/meldfunction/family-p2p) (an early sketch) |
 | **4. Make sense** | Follow links, spot patterns and ask who owns what | [Who Links to Whom](challenges/05-who-links-to-whom.md), [Field Notebook](challenges/08-field-notebook.md), and [complexitymaps](https://github.com/meldfunction/complexitymaps), where connections carry reasons |
-| **3. Gather** | Pull what you need from the web and keep it | [net-runner](https://github.com/meldfunction/net-runner), [defuddle](https://github.com/meldfunction/defuddle) (our fork) |
-| **2. Guard** | Protect yourself and what is yours | [OPSEC-Workshop-GLiNET](https://github.com/meldfunction/OPSEC-Workshop-GLiNET), [tinted-windows](https://github.com/meldfunction/tinted-windows) (an idea), [lumo-stack](https://github.com/meldfunction/lumo-stack), [lumo-bridge](https://github.com/meldfunction/lumo-bridge) |
+| **3. Gather** | Pull what you need from the web and keep it | [Keep the Video](challenges/10-keep-the-video.md), [streamvault](https://github.com/meldfunction/streamvault), [net-runner](https://github.com/meldfunction/net-runner), [defuddle](https://github.com/meldfunction/defuddle) (our fork) |
+| **2. Guard** | Protect yourself and what is yours | [OPSEC-Workshop-GLiNET](https://github.com/meldfunction/OPSEC-Workshop-GLiNET), [A Name for Every Door](challenges/09-a-name-for-every-door.md), [tinted-windows](https://github.com/meldfunction/tinted-windows) (an idea), [lumo-stack](https://github.com/meldfunction/lumo-stack), [lumo-bridge](https://github.com/meldfunction/lumo-bridge) |
 | **1. Learn by doing** | Try it by hand, then with a tool | [the challenges](challenges/) |
 
 The two Lumo projects are unofficial, and using them could put a Proton account at risk.
@@ -72,7 +72,7 @@ Use these before you build anything new.
 
 We have replaced our earlier attempts with more recent libraries. For serious capture, use [ArchiveBox](https://github.com/ArchiveBox/ArchiveBox) or [Browsertrix Crawler](https://github.com/webrecorder/browsertrix-crawler). The code here stays as a place to learn.
 
-The Python here saves web pages as PDFs. It is an early prototype with known faults: two menu paths crash on a missing import, the multiple-URL option only keeps files that are already PDFs, and the crawl count always reads zero. We have left them in on purpose, so you can [find and fix them yourself](challenges/02-fix-the-scraper.md). Once you have, build the next pieces: [Be a Good Guest](challenges/03-be-a-good-guest.md), [Receipt](challenges/04-receipt.md), [Who Links to Whom](challenges/05-who-links-to-whom.md), [Watch the Local News](challenges/06-watch-the-local-news.md), [Second Witness](challenges/07-second-witness.md) and [Field Notebook](challenges/08-field-notebook.md).
+The Python here saves web pages as PDFs. It is an early prototype with known faults: two menu paths crash on a missing import, the multiple-URL option only keeps files that are already PDFs, and the crawl count always reads zero. We have left them in on purpose, so you can [find and fix them yourself](challenges/02-fix-the-scraper.md). Once you have, build the next pieces: [Be a Good Guest](challenges/03-be-a-good-guest.md), [Receipt](challenges/04-receipt.md), [Who Links to Whom](challenges/05-who-links-to-whom.md), [Watch the Local News](challenges/06-watch-the-local-news.md), [Second Witness](challenges/07-second-witness.md), [Field Notebook](challenges/08-field-notebook.md), [A Name for Every Door](challenges/09-a-name-for-every-door.md) and [Keep the Video](challenges/10-keep-the-video.md).
 
 ## Ground rules
 

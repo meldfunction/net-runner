@@ -16,7 +16,7 @@ pip install -r requirements.txt
 python3 cli.py
 ```
 
-Turning web pages into PDFs also needs [wkhtmltopdf](https://wkhtmltopdf.org), which is no longer maintained, so use it only on pages you trust.
+Turning web pages into PDFs also needs Chrome, Chromium, Brave or Edge on your computer.
 
 ## Level 1: the crash
 Choose menu item 2, give it a folder, then name one HTML file in that folder.
