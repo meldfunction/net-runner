@@ -1,62 +1,83 @@
-# Netrunner: Empowering the Digital Frontier
+# Net-Runner 2027, version one
 
-**Our Mission: To reclaim the web's original promise of openness, empowerment, and decentralization by providing powerful tools and fostering a community dedicated to digital exploration and data sovereignty.**
+You looked something up last week and got the answer a platform wanted you to see. You saved a page that has since vanished, or you downloaded "your data" and could not open it. Each of those is a small loss of control, and most of us have stopped noticing.
 
-## Introduction
+Net-Runner is a place to practice taking some of it back. You try a task by hand, try it again with a tool, and write down what changed. Where no good tool exists, you say so, and that becomes a call for someone to build one.
 
-Welcome to Netrunner, a grassroots initiative to restore the web's ethos of collaboration and individual empowerment. Our suite of tools enables individuals to navigate, analyze, and contribute to the digital landscape while maintaining privacy and security.
+You do not need to code to take part.
 
-## The Netrunner Ecosystem
+## Five things to practice
 
-Netrunner is more than just software - it's a community of passionate individuals who believe in the transformative power of information. Our ecosystem consists of powerful tools and a vibrant community dedicated to web data exploration and digital empowerment.
+| Practice | The question you start with |
+|---|---|
+| **Find** | How would I know this if the first search result were wrong? |
+| **Keep** | What would I lose if this page disappeared tonight? |
+| **Read** | Who links to whom, and who owns what? |
+| **Guard** | What do they hold about me, and what did I agree to share? |
+| **Connect** | How would we reach each other if the usual service stopped? |
 
-## Core Projects for 2024
+## Fork it and add your own challenge
 
-1. **Dredge Runner 2.0**: Enhanced data extraction with AI-assisted pattern recognition
-2. **Cipher Fortress**: Next-generation encryption platform with quantum-resistant algorithms
-3. **Global Mesh Initiative**: Expanding Mesh Weaver to create a decentralized internet alternative
-4. **Netrunner Academy**: Comprehensive online learning platform for digital exploration skills
-5. **Ethics Framework**: Developing guidelines for responsible use of Netrunner tools
+The best challenge comes from something that annoyed you this month, in your work or on your street.
 
-## Getting Started
+1. Fork this repository on GitHub.
+2. Copy [`challenges/TEMPLATE.md`](challenges/TEMPLATE.md) to a new file in `challenges/`.
+3. Do the challenge yourself once, and record how long it took and where you got stuck.
+4. Open a pull request, or keep your fork and run it with your own people.
 
-1. Clone this repository
-2. Follow the instructions in [USAGE.md](USAGE.md) to set up and use Netrunner tools
-3. Join our community channels to connect with fellow Netrunners
+A fork that never comes back is still a good outcome. Start from [By Hand, Then By Machine](challenges/01-by-hand-then-by-machine.md), or read the [2024 challenges](about/dumb_netrunner.md).
 
-## Key Components
+## Open calls for tools
 
-Learn more about the Netrunner project:
+| Call | What is missing | Finished when |
+|---|---|---|
+| **Town Memory** | A neighborhood group cannot easily keep local news and election pages | Someone who does not code sets it up alone |
+| **See Your Own Data** | Platform exports are hard to open, read and trim | Nothing leaves your machine unless you choose it |
+| **Receipt** | It is hard to show what a page said on a given day | A second person can check it, and its limits are written down |
+| **Who Owns My Block** | Ownership records are scattered and names are hard to match | Every link shows its source, and unsure matches are flagged |
 
-- [Product Suite](about/product_suite.md): Overview of Netrunner tools
-- [Capabilities](about/capabilities.md): Detailed features of each tool
-- [Skills](about/skills.md): Competencies for effective Netrunning
+These come from a few web searches, not a full review. If a tool already does one of them well, open an issue and tell us.
 
-## Deeper Dive
+## Our other projects
 
-Explore the context and vision of Netrunner:
+These sit in [meldfunction](https://github.com/meldfunction) and touch the same questions. We read their front pages for this list and did not run them, so expect different levels of finish.
 
-- [History](about/history.md): The web's evolution and Netrunner's origins
-- [Roadmap](about/roadmap.md): Our future plans and milestones
-- [Data Missions](about/data_missions.md): Guided exercises for web data exploration
-- [Dumb Runner Challenges](about/dumb_netrunner.md): Manual web tasks to appreciate Netrunner's power
+**Find and read**
+- [complexitymaps](https://github.com/meldfunction/complexitymaps) maps pathways into complexity, with cases and sources.
+- [skillResearcher](https://github.com/meldfunction/skillResearcher) watches only the AI changes that matter to your own work.
+- [defuddle](https://github.com/meldfunction/defuddle) pulls the main content out of a cluttered web page (our fork).
 
-## Contributing
+**Guard**
+- [OPSEC-Workshop-GLiNET](https://github.com/meldfunction/OPSEC-Workshop-GLiNET) holds public digital security workshop formats.
+- [tinted-windows](https://github.com/meldfunction/tinted-windows) is an idea for masking your details when you sign up for services.
+- [lumo-stack](https://github.com/meldfunction/lumo-stack) and [lumo-bridge](https://github.com/meldfunction/lumo-bridge) connect Proton's private AI to local tools. Both are unofficial, and using them could put a Proton account at risk.
 
-We welcome contributions from everyone! Please read our [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on how to get involved.
+**Connect**
+- [kitchen-table](https://github.com/meldfunction/kitchen-table) is community cooperative infrastructure for files, messaging and AI.
+- [family-p2p](https://github.com/meldfunction/family-p2p) is an early sketch of a decentralized family platform.
 
-## Community and Support
+**Notice and rethink**
+- [noticing-2030](https://github.com/meldfunction/noticing-2030) is a card game about paying attention to what is alive around you.
+- [carefull-tech](https://github.com/meldfunction/carefull-tech) argues for technology that restores human capacity.
 
-- Join our [Discord channel](https://discord.gg/netrunner)
-- Follow us on Twitter: [@NetrunnerProject](https://twitter.com/NetrunnerProject)
-- For inquiries: [netrunning@proton.me](mailto:netrunning@proton.me)
+## Neighbors worth knowing
 
-## Conclusion
+Use these before you build anything new.
 
-Netrunner represents a significant step towards reclaiming the original promise of the World Wide Web. By providing powerful, user-friendly tools for web data exploration, we aim to democratize access to information and empower individuals to shape the digital landscape.
+- [ArchiveBox](https://github.com/ArchiveBox/ArchiveBox) keeps your own copy of web pages.
+- [Browsertrix Crawler](https://github.com/webrecorder/browsertrix-crawler) captures whole sites with a real browser.
+- [4CAT](https://github.com/digitalmethodsinitiative/4cat) collects and studies social data without code.
+- [Media Cloud](https://www.mediacloud.org) tracks how news stories travel.
+- [OONI](https://ooni.org) measures internet censorship.
 
----
+## The code in this repository
 
-**Call to Action: Join the Netrunner revolution today! Whether you're a coder, researcher, or digital rights advocate, your skills and passion can help reshape the web. Clone our repo, join our community, and let's build a more open, transparent, and equitable digital future together!**
+The Python here saves web pages as PDFs. It is an early prototype with known faults: two menu paths crash on a missing import, the multiple-URL option only keeps files that are already PDFs, and the crawl count always reads zero. Fixing any of these is a welcome first pull request.
 
-Remember, the power of the web should be in the hands of the people, not corporations. Happy Netrunning!
+## Ground rules
+
+Work with public pages, your own data, or material you have permission to use. Do not collect information about private people, and follow the rules of the sites you visit.
+
+## History
+
+The [2024 README](archive/README-2024.md) set out the first vision and its suite of named tools. Most of those tools have no code in this repository, and the idea behind them is why this edition exists. The repository is licensed under [MIT](LICENSE).
