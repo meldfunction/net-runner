@@ -44,6 +44,8 @@ These come from a few web searches, not a full review. If a tool already does on
 
 ## The Net-Runner pyramid
 
+![The Net-Runner pyramid. From the base up: learn by doing, guard, gather, make sense, connect.](assets/pyramid.svg)
+
 Each level rests on the ones below it, so start at the bottom. The links are projects from [meldfunction](https://github.com/meldfunction) at different levels of finish, and we have not run all of them.
 
 | Level | What you can do | Our projects |

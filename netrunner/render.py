@@ -35,6 +35,7 @@ def render_pdf(url, path, timeout=60):
     # A throwaway profile keeps your own cookies and logins away from the page.
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
         command = [find_browser(), '--headless', '--disable-gpu', '--no-first-run',
+                   '--use-mock-keychain',
                    '--no-pdf-header-footer', f'--user-data-dir={profile}', f'--print-to-pdf={path}']
         if os.environ.get('NETRUNNER_NO_SANDBOX') == '1':
             command.append('--no-sandbox')

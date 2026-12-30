@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<title id="t">The Net-Runner pyramid</title><desc id="d">Five levels. From the base up: learn by doing, guard, gather, make sense, connect.</desc>
+<rect width="900" height="600" rx="14" fill="#ffffff"/>
+<text x="450" y="44" text-anchor="middle" font-size="26" font-weight="700" fill="#14323a">The Net-Runner pyramid</text>
+<polygon points="280,70 620,70 670,162 230,162" fill="#e8f1f2"/>
+<text x="450" y="112" text-anchor="middle" font-size="24" font-weight="700" fill="#14323a">5. Connect</text>
+<text x="450" y="140" text-anchor="middle" font-size="17" fill="#14323a">Reach each other without one platform</text>
+<polygon points="228,166 672,166 722,258 178,258" fill="#bcd9dc"/>
+<text x="450" y="208" text-anchor="middle" font-size="24" font-weight="700" fill="#14323a">4. Make sense</text>
+<text x="450" y="236" text-anchor="middle" font-size="17" fill="#14323a">Links, patterns, who owns what</text>
+<polygon points="176,262 724,262 774,354 126,354" fill="#7fb3ba"/>
+<text x="450" y="304" text-anchor="middle" font-size="24" font-weight="700" fill="#0d252b">3. Gather</text>
+<text x="450" y="332" text-anchor="middle" font-size="17" fill="#0d252b">Find it, pull it, keep it</text>
+<polygon points="124,358 776,358 826,450 74,450" fill="#2f6f7a"/>
+<text x="450" y="400" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">2. Guard</text>
+<text x="450" y="428" text-anchor="middle" font-size="17" fill="#ffffff">Protect yourself and what is yours</text>
+<polygon points="72,454 828,454 878,546 22,546" fill="#14434d"/>
+<text x="450" y="496" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">1. Learn by doing</text>
+<text x="450" y="524" text-anchor="middle" font-size="17" fill="#ffffff">Try it by hand, then with a tool</text>
+<text x="450" y="580" text-anchor="middle" font-size="16" fill="#3d5a61">Start at the bottom, because each level rests on the ones below it.</text></svg>
