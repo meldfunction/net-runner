@@ -74,7 +74,7 @@ Use these before you build anything new.
 
 We have replaced our earlier attempts with more recent libraries. For serious capture, use [ArchiveBox](https://github.com/ArchiveBox/ArchiveBox) or [Browsertrix Crawler](https://github.com/webrecorder/browsertrix-crawler). The code here stays as a place to learn.
 
-The Python here saves web pages as PDFs. It is an early prototype with known faults: two menu paths crash on a missing import, the multiple-URL option only keeps files that are already PDFs, and the crawl count always reads zero. We have left them in on purpose, so you can [find and fix them yourself](challenges/02-fix-the-scraper.md).
+The Python here saves web pages as PDFs. It is an early prototype with known faults: two menu paths crash on a missing import, the multiple-URL option only keeps files that are already PDFs, and the crawl count always reads zero. We have left them in on purpose, so you can [find and fix them yourself](challenges/02-fix-the-scraper.md). Once you have, build the next pieces in [Be a Good Guest](challenges/03-be-a-good-guest.md) and [Receipt](challenges/04-receipt.md).
 
 ## Ground rules
 
