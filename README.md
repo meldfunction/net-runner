@@ -4,7 +4,7 @@ You looked something up last week and got the answer a platform wanted you to se
 
 Net-Runner is a place to practice taking some of it back. You try a task by hand, try it again with a tool, and write down what changed. Where no good tool exists, you say so, and that becomes a call for someone to build one.
 
-You do not need to code to take part.
+You can take part without code, and you can also learn to code here by [fixing a broken scraper](challenges/02-fix-the-scraper.md).
 
 ## Five things to practice
 
@@ -72,7 +72,7 @@ Use these before you build anything new.
 
 ## The code in this repository
 
-The Python here saves web pages as PDFs. It is an early prototype with known faults: two menu paths crash on a missing import, the multiple-URL option only keeps files that are already PDFs, and the crawl count always reads zero. Fixing any of these is a welcome first pull request.
+The Python here saves web pages as PDFs. It is an early prototype with known faults: two menu paths crash on a missing import, the multiple-URL option only keeps files that are already PDFs, and the crawl count always reads zero. We have left them in on purpose, so you can [find and fix them yourself](challenges/02-fix-the-scraper.md).
 
 ## Ground rules
 
