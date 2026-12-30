@@ -72,7 +72,9 @@ Use these before you build anything new.
 
 ## The code in this repository
 
-The Python here saves web pages as PDFs. It is an early prototype with known faults: two menu paths crash on a missing import, the multiple-URL option only keeps files that are already PDFs, and the crawl count always reads zero. Fixing any of these is a welcome first pull request.
+We have replaced our earlier attempts with more recent libraries. For serious capture, use [ArchiveBox](https://github.com/ArchiveBox/ArchiveBox) or [Browsertrix Crawler](https://github.com/webrecorder/browsertrix-crawler).
+
+The Python that stays here is a small example that saves web pages as PDFs, now with updated dependencies and tests. It still relies on wkhtmltopdf, which is no longer maintained, and swapping that out is a welcome pull request. See [how to run it](USAGE.md).
 
 ## Ground rules
 

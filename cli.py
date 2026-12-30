@@ -1,30 +1,26 @@
 import argparse
+import os
+import logging
+from urllib.parse import urljoin
+
 import requests
 from bs4 import BeautifulSoup
-import logging
-from urllib.parse import urlparse, urljoin
-import os
-import pdfkit
-from progress_tracker import DownloadProgressTracker
-import time
-from colorama import init, Fore, Back, Style
+from colorama import init, Fore, Style
+
 from pdf_downloader import PDFDownloader
-from url_extractor import extract_urls_from_directory, get_html_file_path
-from datetime import datetime
-import re
+from url_extractor import (extract_urls_and_base_from_html, extract_urls_from_directory,
+                           get_html_file_path)
 
 # Initialize colorama
 init(autoreset=True)
 
-def setup_logging(log_file='app.log'):
-    logging.basicConfig(filename=log_file, level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
-    return logging.getLogger(__name__)
+logger = logging.getLogger(__name__)
 
 def fetch_content(url):
     headers = {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
     }
-    response = requests.get(url, headers=headers)
+    response = requests.get(url, headers=headers, timeout=30)
     response.raise_for_status()
     return response.text
 
@@ -39,89 +35,35 @@ def extract_urls(html, base_url):
     return urls
 
 def download_or_convert_to_pdf(url, output_dir):
-    headers = {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
-    }
-    try:
-        response = requests.get(url, headers=headers, stream=True)
-        response.raise_for_status()
-    except requests.exceptions.RequestException as e:
-        logger.error(f"Error fetching URL: {url}")
-        logger.error(str(e))
-        return None
-    
-    content_type = response.headers.get('Content-Type', '').lower()
-    
-    if 'application/pdf' in content_type:
-        filename = os.path.basename(urlparse(url).path) or 'download'
-        filename = filename.split('?')[0]  # Remove query parameters from filename
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        filepath = os.path.join(output_dir, f"{filename}_{timestamp}.pdf")
-        with open(filepath, 'wb') as f:
-            for chunk in response.iter_content(chunk_size=8192):
-                if chunk:
-                    f.write(chunk)
-        logger.info(f"PDF downloaded: {url}")
-        return filepath
-    else:
-        # Fetch the HTML content
-        html_content = response.text
-        soup = BeautifulSoup(html_content, 'html.parser')
-        
-        # Extract the title from the HTML
-        title = 'Untitled'
-        if soup.title and soup.title.string:
-            title = soup.title.string.strip()
-        
-        # Remove special characters and replace spaces with underscores
-        filename = re.sub(r'[^a-zA-Z0-9\s]', '', title)
-        filename = re.sub(r'\s+', '_', filename)
-        
-        # Add a timestamp to ensure uniqueness
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        filename = f"{filename}_{timestamp}"
-        
-        filepath = os.path.join(output_dir, f"{filename}.pdf")
-        
-        # Convert HTML to PDF
-        try:
-            options = {
-                'load-error-handling': 'ignore'
-            }
-            pdfkit.from_url(url, filepath, options=options)
-            logger.info(f"PDF generated: {url}")
-            return filepath
-        except Exception as e:
-            logger.error(f"Error converting {url} to PDF: {str(e)}")
-            return None
+    return PDFDownloader().save(url, output_dir)
 
 def process_url(url, output_dir, depth, current_depth=0, processed_urls=None):
+    """Crawls from url and returns the set of URLs that were saved as PDFs."""
     if processed_urls is None:
         processed_urls = set()
-    
+
     if url in processed_urls or current_depth > depth:
         return set()
-    
+
     processed_urls.add(url)
-    new_urls = set()
-    
+    saved_urls = set()
+
     try:
         print(f"{Fore.CYAN}Processing URL: {url}")
         filepath = download_or_convert_to_pdf(url, output_dir)
         if filepath:
             print(f"{Fore.GREEN}Saved: {filepath}")
-            
+            saved_urls.add(url)
+
             if current_depth < depth:
-                html_content = fetch_content(url)
-                extracted_urls = extract_urls(html_content, url)
-                for extracted_url in extracted_urls:
-                    new_urls.update(process_url(extracted_url, output_dir, depth, current_depth + 1, processed_urls))
+                for link in extract_urls(fetch_content(url), url):
+                    saved_urls.update(process_url(link, output_dir, depth, current_depth + 1, processed_urls))
         else:
             print(f"{Fore.YELLOW}Failed to process: {url}")
     except Exception as e:
         print(f"{Fore.RED}Error processing {url}: {e}")
-    
-    return new_urls
+
+    return saved_urls
 
 def read_urls_from_file(file_path):
     with open(file_path, 'r') as f:
@@ -176,9 +118,6 @@ def main():
             choice = get_user_choice()
             output_dir = "./output"
             os.makedirs(output_dir, exist_ok=True)
-            
-            progress_tracker = DownloadProgressTracker()
-            download_progress = progress_tracker.load_progress() or {}
 
             if choice == 1:
                 url = get_url_input()
@@ -193,7 +132,7 @@ def main():
                 url, depth = get_website_input()
                 print(Fore.YELLOW + f"Embarking on a magical journey through {url}...")
                 urls = process_url(url, output_dir, depth)
-                print(Fore.GREEN + f"✨ Adventure complete! Discovered and converted {len(urls)} URLs")
+                print(Fore.GREEN + f"✨ Adventure complete! Converted {len(urls)} URLs")
 
             elif choice == 3:
                 file_path = get_file_input()
@@ -203,13 +142,15 @@ def main():
                 downloader.download_pdfs(urls, output_dir)
                 print(Fore.GREEN + f"✨ Spell casting complete! {downloader.successful_downloads} URLs transformed, {downloader.failed_downloads} URLs resisted magic")
 
-            progress_tracker.save_progress(download_progress)
-
         elif choice == '2':
             directory = input(Fore.CYAN + "Enter the directory containing HTML files: ")
             filename = input(Fore.YELLOW + "Enter a specific HTML filename (or leave blank for all files): ")
             file_path = get_html_file_path(directory, filename)
             
+            if not os.path.exists(file_path):
+                print(Fore.RED + f"Nothing found at {file_path}")
+                continue
+
             if filename:
                 urls, base_url = extract_urls_and_base_from_html(file_path)
             else:

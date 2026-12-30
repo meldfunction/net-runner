@@ -1,75 +1,36 @@
-```markdown
-# Dredge Runner Usage Guide
+# Using the Net-Runner script
 
-Dredge Runner can be run either directly with Python or using Docker. Choose the method that best suits your environment and preferences.
+You need Python 3.10 or later, and [wkhtmltopdf](https://wkhtmltopdf.org) to turn web pages into PDFs. Note that wkhtmltopdf is no longer maintained, so only point it at pages you trust.
 
-## Method 1: Running with Python
-
-### Prerequisites
-- Python 3.x
-- Required Python libraries: `requests`, `beautifulsoup4`, `tqdm`
-
-Install the required libraries:
-```
-pip install requests beautifulsoup4 tqdm
-```
-
-### Usage
-1. Clone or download the Dredge Runner repository.
-2. Navigate to the project directory in your terminal.
-3. Run the script:
+## Run with Python
 
 ```
-python cli.py -d "path/to/html/files" -o "downloads" -c 10 -l debug
+pip install -r requirements.txt
+python3 cli.py
 ```
 
-## Method 2: Running with Docker
+A menu asks what you want to do. PDFs land in `./output` unless you choose another folder.
 
-### Prerequisites
-- Docker installed on your system
+## Run with Docker
 
-### Building the Docker Image
-1. Navigate to the project directory containing the Dockerfile.
-2. Build the Docker image:
+The image is built for Intel and AMD machines, so Apple Silicon needs the platform flag.
 
 ```
-docker build -t dredge-runner .
+docker build --platform linux/amd64 -t net-runner .
+docker run -it --platform linux/amd64 -v "$PWD/input:/app/input" -v "$PWD/output:/app/output" net-runner
 ```
 
-### Running the Docker Container
+## Options
+
+| Option | What it sets | Default |
+|---|---|---|
+| `--input-dir` | Folder of saved HTML files for menu item 3 | `./input` |
+| `--output-dir` | Folder for PDFs from menu item 3 | `./output` |
+| `--concurrency` | How many pages are saved at once in menu item 3 | 5 |
+| `--log-level` | `debug`, `info`, `warning` or `error` | `info` |
+
+## Tests
 
 ```
-docker run -v /path/to/local/input:/app/input -v /path/to/local/output:/app/output dredge-runner -d "/app/input" -o "/app/output" -c 10 -l debug
+python3 -m unittest discover -s tests
 ```
-
-Replace `/path/to/local/input` with your local input directory path and `/path/to/local/output` with your desired output directory path.
-
-## Configuration Options
-
-Both methods use the same configuration options:
-
-- `--input-dir` (`-d`): Directory containing the HTML file with URLs.
-- `--output-dir` (`-o`): Directory to save downloaded PDFs.
-- `--log-level` (`-l`): Log level (`debug`, `info`, `warning`, `error`).
-- `--concurrency` (`-c`): Number of concurrent downloads.
-
-## Workflow
-
-Regardless of the method chosen, Dredge Runner will:
-
-1. Prompt for the HTML file name in the input directory.
-2. Extract URLs from the HTML file.
-3. Download PDFs from the extracted URLs to the output directory.
-4. Display a progress bar for overall download progress.
-5. Log download details to `pdf_downloader.log`.
-
-## Resumable Downloads
-
-Dredge Runner supports resuming interrupted downloads. Progress is saved in `download_progress.pkl`.
-
-## Extensibility
-
-The project is modular, allowing for easy maintenance and customization. For contribution guidelines, see [CONTRIBUTING.md](CONTRIBUTING.md).
-```
-
-This updated USAGE.md now clearly presents both methods of running Dredge Runner (Python and Docker), provides the necessary commands for each, and maintains a consistent structure for easy comprehension. It also retains important information about configuration options, workflow, resumable downloads, and extensibility.
