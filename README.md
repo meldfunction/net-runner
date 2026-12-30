@@ -38,27 +38,21 @@ A fork that never comes back is still a good outcome. Start from [By Hand, Then 
 
 These come from a few web searches, not a full review. If a tool already does one of them well, open an issue and tell us.
 
-## Our other projects
+## The Net-Runner pyramid
 
-These sit in [meldfunction](https://github.com/meldfunction) and touch the same questions. We read their front pages for this list and did not run them, so expect different levels of finish.
+Each level rests on the ones below it, so start at the bottom. The links are projects from [meldfunction](https://github.com/meldfunction) at different levels of finish, and we have not run all of them.
 
-**Find and read**
-- [complexitymaps](https://github.com/meldfunction/complexitymaps) maps pathways into complexity, with cases and sources.
-- [skillResearcher](https://github.com/meldfunction/skillResearcher) watches only the AI changes that matter to your own work.
-- [defuddle](https://github.com/meldfunction/defuddle) pulls the main content out of a cluttered web page (our fork).
+| Level | What you can do | Our projects |
+|---|---|---|
+| **5. Connect** | Reach each other without depending on one platform | [kitchen-table](https://github.com/meldfunction/kitchen-table), [family-p2p](https://github.com/meldfunction/family-p2p) (an early sketch) |
+| **4. Make sense** | Follow links, spot patterns and ask who owns what | Nothing here yet, so this is an open call |
+| **3. Gather** | Pull what you need from the web and keep it | [net-runner](https://github.com/meldfunction/net-runner), [defuddle](https://github.com/meldfunction/defuddle) (our fork) |
+| **2. Guard** | Protect yourself and what is yours | [OPSEC-Workshop-GLiNET](https://github.com/meldfunction/OPSEC-Workshop-GLiNET), [tinted-windows](https://github.com/meldfunction/tinted-windows) (an idea), [lumo-stack](https://github.com/meldfunction/lumo-stack), [lumo-bridge](https://github.com/meldfunction/lumo-bridge) |
+| **1. Learn by doing** | Try it by hand, then with a tool | [the challenges](challenges/) |
 
-**Guard**
-- [OPSEC-Workshop-GLiNET](https://github.com/meldfunction/OPSEC-Workshop-GLiNET) holds public digital security workshop formats.
-- [tinted-windows](https://github.com/meldfunction/tinted-windows) is an idea for masking your details when you sign up for services.
-- [lumo-stack](https://github.com/meldfunction/lumo-stack) and [lumo-bridge](https://github.com/meldfunction/lumo-bridge) connect Proton's private AI to local tools. Both are unofficial, and using them could put a Proton account at risk.
+The two Lumo projects are unofficial, and using them could put a Proton account at risk.
 
-**Connect**
-- [kitchen-table](https://github.com/meldfunction/kitchen-table) is community cooperative infrastructure for files, messaging and AI.
-- [family-p2p](https://github.com/meldfunction/family-p2p) is an early sketch of a decentralized family platform.
-
-**Notice and rethink**
-- [noticing-2030](https://github.com/meldfunction/noticing-2030) is a card game about paying attention to what is alive around you.
-- [carefull-tech](https://github.com/meldfunction/carefull-tech) argues for technology that restores human capacity.
+Kindred work that shares these values includes [complexitymaps](https://github.com/meldfunction/complexitymaps), [noticing-2030](https://github.com/meldfunction/noticing-2030), [carefull-tech](https://github.com/meldfunction/carefull-tech) and [skillResearcher](https://github.com/meldfunction/skillResearcher).
 
 ## Neighbors worth knowing
 
